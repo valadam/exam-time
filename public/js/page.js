@@ -72,7 +72,10 @@ function wake() {
   root.classList.remove('idle');
   clearTimeout(idleTimer);
   idleTimer = setTimeout(() => {
-    if (!document.querySelector('dialog[open], :popover-open')) root.classList.add('idle');
+    if (document.querySelector('dialog[open], :popover-open')) return;
+    root.classList.add('idle');
+    // A hidden button keeping focus would act on Enter without being seen.
+    if (document.activeElement.closest('.controls')) document.activeElement.blur();
   }, 3000);
 }
 
@@ -89,8 +92,11 @@ $('[data-action="edit"]').addEventListener('click', openEdit);
 editForm.addEventListener('submit', saveEdit);
 $('[data-action="theme"]').addEventListener('click', () => update({ theme: entries.theme === 'dark' ? 'light' : 'dark' }));
 $('[data-action="fullscreen"]').addEventListener('click', () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else root.requestFullscreen();
+  const change = document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
+  change.catch(() => {
+    $('[data-controls-message]').textContent = 'Full screen is not available on this PC.';
+    setTimeout(() => { $('[data-controls-message]').textContent = ''; }, 6000);
+  });
 });
 document.addEventListener('fullscreenchange', () => {
   $('[data-fullscreen-label]').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';

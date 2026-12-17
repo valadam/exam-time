@@ -31,8 +31,8 @@ export function fromEditForm(values) {
   };
 }
 
-// Storage can be missing, blocked or full, and what was saved can be anything: every access is guarded and only
-// known fields with valid values are read back.
+// Storage can be missing, blocked or full, and what was saved can be anything: every access is guarded, and only
+// the known fields come back (texts only if they are strings, colour and theme only from their lists).
 export function load(storage) {
   let saved;
   try {

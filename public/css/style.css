@@ -20,6 +20,8 @@
   --gutter: 3vw;
   --cut: 14vh;
   --radius: 4px;
+  --shadow: rgb(0 0 0 / 0.35);
+  --backdrop: rgb(0 0 0 / 0.55);
   --clock: var(--ink);
 }
 
@@ -244,6 +246,20 @@ button {
   border-radius: var(--radius);
 }
 
+/* Above the buttons; empty, it takes no room but stays in the page, so screen readers announce it when it appears. */
+.controls-message {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5em);
+  padding: 0.55em 0.9em;
+  white-space: nowrap;
+  font-weight: 600;
+  background: var(--panel);
+  border-radius: var(--radius);
+}
+
+.controls-message:empty { padding: 0; }
+
 svg {
   width: 1.15em;
   height: 1.15em;
@@ -268,7 +284,7 @@ svg .fill { fill: currentColor; stroke: none; }
   padding: 0.3em;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: 0 0.8em 2em rgb(0 0 0 / 0.3);
+  box-shadow: 0 0.8em 2em var(--shadow);
   background: var(--dialog-bg);
   color: var(--ink);
   font-family: var(--font-text);
@@ -312,10 +328,10 @@ dialog {
   color: var(--ink);
   font-family: var(--font-text);
   font-size: clamp(15px, 1.05vw, 19px);
-  box-shadow: 0 1.5em 3em rgb(0 0 0 / 0.35);
+  box-shadow: 0 1.5em 3em var(--shadow);
 }
 
-dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+dialog::backdrop { background: var(--backdrop); }
 
 dialog[open] { animation: rise 0.18s ease-out; }
 dialog[open]::backdrop { animation: fade 0.18s ease-out; }

@@ -47,6 +47,7 @@
   </main>
 
   <nav class="controls" aria-label="Page controls">
+    <p class="controls-message" data-controls-message role="status"></p>
     <button type="button" data-action="edit">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4"/></svg>Edit
     </button>
@@ -97,11 +98,11 @@
         <div class="row">
           <label class="form-field">
             <span class="form-label">Exam start</span>
-            <input name="exam-start" inputmode="numeric" autocomplete="off" maxlength="5" aria-describedby="time-note">
+            <input name="exam-start" inputmode="numeric" autocomplete="off" aria-describedby="time-note">
           </label>
           <label class="form-field">
             <span class="form-label">Exam end</span>
-            <input name="exam-end" inputmode="numeric" autocomplete="off" maxlength="5" aria-describedby="time-note">
+            <input name="exam-end" inputmode="numeric" autocomplete="off" aria-describedby="time-note">
           </label>
         </div>
         <p class="note" id="time-note">24-hour clock, for example 09:30.</p>

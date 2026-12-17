@@ -20,11 +20,11 @@ export const blank = Object.freeze({
 export function fromEditForm(values) {
   const times = readExamTimes(values['exam-start'], values['exam-end']);
   if (times.error) return times;
-  const title = values['module-title'].trim();
   return {
     entries: {
       'module-code': values['module-code'].trim().toUpperCase(),
-      'module-title': title.charAt(0).toUpperCase() + title.slice(1),
+      // Only first letters change, so acronyms typed in capitals (AI, IoT) stay as they are.
+      'module-title': values['module-title'].trim().replace(/(^|\s)(\S)/g, (match, space, letter) => space + letter.toUpperCase()),
       'exam-start': times.start,
       'exam-end': times.end,
       password: values.password.trim(),

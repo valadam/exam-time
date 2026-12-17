@@ -42,8 +42,8 @@ test('fromEditForm writes the module code in capitals', () => {
   }
 });
 
-test('fromEditForm starts the module title with a capital and keeps the rest as typed', () => {
-  for (const [typed, saved] of [['database systems', 'Database systems'], [' advanced AI and IoT ', 'Advanced AI and IoT'], ['3D modelling', '3D modelling'], ['Database Systems', 'Database Systems']]) {
+test('fromEditForm starts every word of the module title with a capital and keeps the rest as typed', () => {
+  for (const [typed, saved] of [['database systems', 'Database Systems'], [' advanced AI and IoT ', 'Advanced AI And IoT'], ['3D modelling', '3D Modelling'], ['real-time  systems', 'Real-time  Systems'], ['Database Systems', 'Database Systems']]) {
     const result = fromEditForm(form({ 'module-title': typed, 'exam-start': '09:30', 'exam-end': '11:00' }));
     assert.equal(result.entries['module-title'], saved, typed);
   }

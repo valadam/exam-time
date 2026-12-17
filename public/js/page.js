@@ -36,6 +36,8 @@ function render() {
     element.toggleAttribute('data-empty', text === '');
   }
   $('[data-value="password"]').style.setProperty('--chars', Math.max(entries.password.length, 4));
+  // An empty heading is an accessibility error: the module heading is hidden until a module is entered.
+  $('.module').hidden = !entries['module-code'] && !entries['module-title'];
   for (const item of document.querySelectorAll('[data-colour-choice]')) {
     item.setAttribute('aria-pressed', String(item.dataset.colourChoice === entries['colour-mode']));
   }

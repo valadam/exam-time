@@ -191,6 +191,7 @@ dd[data-empty]::before {
 }
 
 .module [data-empty] { display: none; }
+.module[hidden] { display: none; }
 
 .clock {
   justify-self: center;

@@ -35,6 +35,20 @@ test('fromEditForm normalises the times and trims the texts', () => {
   });
 });
 
+test('fromEditForm writes the module code in capitals', () => {
+  for (const [typed, saved] of [['m1234', 'M1234'], [' a123 ', 'A123'], ['M30235', 'M30235']]) {
+    const result = fromEditForm(form({ 'module-code': typed, 'exam-start': '09:30', 'exam-end': '11:00' }));
+    assert.equal(result.entries['module-code'], saved, typed);
+  }
+});
+
+test('fromEditForm starts the module title with a capital and keeps the rest as typed', () => {
+  for (const [typed, saved] of [['database systems', 'Database systems'], [' advanced AI and IoT ', 'Advanced AI and IoT'], ['3D modelling', '3D modelling'], ['Database Systems', 'Database Systems']]) {
+    const result = fromEditForm(form({ 'module-title': typed, 'exam-start': '09:30', 'exam-end': '11:00' }));
+    assert.equal(result.entries['module-title'], saved, typed);
+  }
+});
+
 test('fromEditForm keeps a field of spaces blank', () => {
   const result = fromEditForm(form({ 'module-title': '   ', 'exam-start': '09:30', 'exam-end': '11:00', password: '   ' }));
   assert.equal(result.entries['module-title'], '');

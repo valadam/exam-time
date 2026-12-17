@@ -406,6 +406,7 @@ input:focus-visible { border-color: var(--focus); outline-offset: 0; }
 
 input[name="exam-start"], input[name="exam-end"] { font-weight: 600; font-variant-numeric: tabular-nums; }
 input[name="password"] { font-family: var(--font-password); }
+input[name="module-code"] { text-transform: uppercase; }
 
 .note { margin-top: 0.5em; font-size: 0.85em; color: var(--muted); }
 

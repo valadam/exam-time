@@ -20,10 +20,11 @@ export const blank = Object.freeze({
 export function fromEditForm(values) {
   const times = readExamTimes(values['exam-start'], values['exam-end']);
   if (times.error) return times;
+  const title = values['module-title'].trim();
   return {
     entries: {
-      'module-code': values['module-code'].trim(),
-      'module-title': values['module-title'].trim(),
+      'module-code': values['module-code'].trim().toUpperCase(),
+      'module-title': title.charAt(0).toUpperCase() + title.slice(1),
       'exam-start': times.start,
       'exam-end': times.end,
       password: values.password.trim(),

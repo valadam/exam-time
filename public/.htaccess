@@ -1,0 +1,11 @@
+# Every load checks for a newer copy (lecturers cannot hard-refresh), and only the site's own files may load.
+AddType font/woff2 .woff2
+AddType text/javascript .js
+
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+  Header set Content-Security-Policy "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer"
+  Header set Permissions-Policy "screen-wake-lock=(self), fullscreen=(self)"
+</IfModule>

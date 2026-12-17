@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark" data-colour="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam time</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/page.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <h1 class="visually-hidden">Exam time</h1>
+
+    <section class="panel" aria-label="Exam">
+      <img class="logo logo-on-light" src="img/uop-logo.png" alt="University of Portsmouth">
+      <img class="logo logo-on-dark" src="img/uop-logo-white-text.png" alt="University of Portsmouth">
+
+      <dl class="exam">
+        <div class="field">
+          <dt>Exam start</dt>
+          <dd data-value="exam-start"></dd>
+        </div>
+        <div class="field">
+          <dt>Exam end</dt>
+          <dd data-value="exam-end"></dd>
+        </div>
+        <div class="field duration">
+          <dt>Duration</dt>
+          <dd data-value="duration"></dd>
+        </div>
+        <div class="field password">
+          <dt>Password</dt>
+          <dd data-value="password"></dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="time">
+      <p class="module">
+        <span class="module-code" data-value="module-code"></span>
+        <span class="module-title" data-value="module-title"></span>
+      </p>
+      <p class="clock" data-clock></p>
+      <p class="date" data-date></p>
+    </div>
+  </main>
+
+  <nav class="controls" aria-label="Page controls">
+    <button type="button" data-action="edit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4"/></svg>Edit
+    </button>
+    <button type="button" popovertarget="colour-menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>Colour Mode
+    </button>
+    <button type="button" data-action="theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></svg>Theme
+    </button>
+    <button type="button" data-action="fullscreen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/></svg><span data-fullscreen-label>Full screen</span>
+    </button>
+    <button type="button" data-action="clear">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"/></svg>Clear
+    </button>
+
+    <div id="colour-menu" class="colour-menu" popover role="group" aria-label="Colour Mode">
+      <button type="button" data-colour-choice="default"><span class="swatch"></span>Default</button>
+      <button type="button" data-colour-choice="blue"><span class="swatch"></span>Blue</button>
+      <button type="button" data-colour-choice="purple"><span class="swatch"></span>Purple</button>
+      <button type="button" data-colour-choice="high-contrast"><span class="swatch"></span>High Contrast</button>
+    </div>
+  </nav>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" method="dialog">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="edit-title">Edit</h2>
+        <button type="button" class="dialog-close" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <p class="message" data-storage-note hidden>This browser is not saving the entries: a reload will lose them.</p>
+
+      <div class="group row row-module">
+        <label class="form-field">
+          <span class="form-label">Module code <span class="optional">Optional</span></span>
+          <input name="module-code" autocomplete="off" maxlength="20">
+        </label>
+        <label class="form-field">
+          <span class="form-label">Module title <span class="optional">Optional</span></span>
+          <input name="module-title" autocomplete="off" maxlength="100">
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="row">
+          <label class="form-field">
+            <span class="form-label">Exam start</span>
+            <input name="exam-start" inputmode="numeric" autocomplete="off" maxlength="5" aria-describedby="time-note">
+          </label>
+          <label class="form-field">
+            <span class="form-label">Exam end</span>
+            <input name="exam-end" inputmode="numeric" autocomplete="off" maxlength="5" aria-describedby="time-note">
+          </label>
+        </div>
+        <p class="note" id="time-note">24-hour clock, for example 09:30.</p>
+      </div>
+
+      <div class="group">
+        <label class="form-field">
+          <span class="form-label">Password <span class="optional">Optional</span></span>
+          <input name="password" autocomplete="off" spellcheck="false" maxlength="20" aria-describedby="password-note">
+        </label>
+        <p class="note" id="password-note">Can be added later, when the exam starts.</p>
+      </div>
+
+      <p class="message" data-error role="alert"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button" data-close>Cancel</button>
+        <button type="submit" class="button primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-text">
+    <form method="dialog">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="clear-title">Clear</h2>
+        <button type="button" class="dialog-close" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="dialog-text" id="clear-text">Clear the module, exam start, exam end and password? Colour Mode and theme go back to default.</p>
+      <div class="dialog-actions">
+        <button type="button" class="button" data-close autofocus>Cancel</button>
+        <button type="submit" class="button danger" value="clear">Clear</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

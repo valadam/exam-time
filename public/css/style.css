@@ -1,0 +1,428 @@
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("../fonts/roboto-mono-wght.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: block;
+}
+
+:root {
+  --font-text: "Roboto", sans-serif;
+  --font-password: "Roboto Mono", monospace;
+  --rule: 0.45vh;
+  --panel-width: 30vw;
+  --gutter: 3vw;
+  --cut: 14vh;
+  --radius: 4px;
+  --clock: var(--ink);
+}
+
+:root[data-theme="light"] {
+  /* The university's web palette (port.ac.uk): white page, lighter grey, deep purple, dark grey text. */
+  --bg: #ffffff;
+  --panel: #f7f7f7;
+  --ink: #3c023c;
+  --muted: #505457;
+  --dialog-bg: #ffffff;
+  --line: #d1d1d1;
+  --field-bg: #ffffff;
+  --field-border: #8a8d90;
+  --focus: #0078b4;
+  --hover: rgb(60 2 60 / 0.07);
+  --error: #e00000;
+  --danger-bg: #e00000;
+  --danger-ink: #ffffff;
+  --clock-blue: #0078b4;
+  --clock-purple: #621360;
+  --contrast-bg: #ffffff;
+  --contrast-ink: #000000;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1318;
+  --panel: #1a2029;
+  --ink: #f2f3f4;
+  --muted: #a9afb4;
+  --dialog-bg: #1a2029;
+  --line: #2c343e;
+  --field-bg: #0f1318;
+  --field-border: #6b7480;
+  --focus: #00a0ff;
+  --hover: rgb(255 255 255 / 0.07);
+  --error: #ff8a80;
+  --danger-bg: #ff8a80;
+  --danger-ink: #0f1318;
+  --clock-blue: #00a0ff;
+  --clock-purple: #ff9dfd;
+  --contrast-bg: #000000;
+  --contrast-ink: #ffffff;
+}
+
+:root[data-colour="blue"] { --clock: var(--clock-blue); }
+:root[data-colour="purple"] { --clock: var(--clock-purple); }
+:root[data-colour="high-contrast"] { --clock: var(--contrast-ink); }
+
+* { box-sizing: border-box; margin: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  overflow: hidden;
+}
+
+.layout {
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: var(--panel-width) 1fr;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: 5vh var(--gutter) 6vh;
+  background: var(--panel);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+.logo { height: clamp(52px, 10.5vh, 140px); width: auto; max-width: 100%; object-fit: contain; align-self: flex-start; }
+:root[data-theme="light"] .logo-on-dark,
+:root[data-theme="dark"] .logo-on-light { display: none; }
+
+.exam {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.6vh;
+  margin-top: 6vh;
+}
+
+dt {
+  font-size: min(1.7vw, 3vh);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field dd {
+  margin-top: 0.4vh;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: min(5.4vw, 9.6vh);
+  line-height: 1.05;
+  min-height: 1.05em;
+}
+
+.duration dd {
+  font-size: min(2.5vw, 4.4vh);
+  min-height: 1.3em;
+}
+
+.password {
+  margin-top: auto;
+  padding-top: 2.4vh;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.password dt { color: var(--ink); }
+
+/* The rule above runs the full panel width; the password keeps clear of the 45-degree cut. A monospaced letter is
+   0.6em wide, so the password shrinks with its length and always stays on one line (at most 20 characters). */
+.password dd {
+  margin-right: calc(var(--cut) - var(--gutter));
+  font-family: var(--font-password);
+  font-size: min(7.2vw, 13vh, calc((var(--panel-width) - var(--gutter) - var(--cut)) / (var(--chars, 4) * 0.62)));
+  white-space: nowrap;
+}
+
+/* A blank value shows as a ruled gap to fill, so the layout does not move when it is entered. */
+dd[data-empty]::before {
+  content: "";
+  display: inline-block;
+  width: 3.2em;
+  height: 0.9em;
+  border-bottom: 0.06em dashed currentColor;
+  opacity: 0.5;
+}
+
+.time {
+  position: relative;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 0 var(--gutter);
+}
+
+/* Module code on the first row, the title on at most two rows; out of the flow, so the clock never moves. */
+.module {
+  position: absolute;
+  top: 5vh;
+  inset-inline: var(--gutter);
+  display: grid;
+  justify-items: center;
+  font-size: min(2.6vw, 4.6vh);
+  line-height: 1.2;
+}
+
+.module-code { font-weight: 700; color: var(--muted); }
+
+.module-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+.module [data-empty] { display: none; }
+
+.clock {
+  justify-self: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  /* HH:MM:SS in Roboto is 3.97em wide, 4.25em with the High Contrast box; 4.4 leaves a margin so it never wraps. */
+  font-size: min(calc((100vw - var(--panel-width) - 2 * var(--gutter)) / 4.4), 30vh);
+  white-space: nowrap;
+  line-height: 1;
+  color: var(--clock);
+}
+
+/* Heavier digits on light backgrounds survive a washed-out projector; light-on-dark already reads heavier. */
+:root[data-theme="light"] .clock { font-weight: 800; }
+
+:root[data-colour="high-contrast"] .clock {
+  background: var(--contrast-bg);
+  padding: 0.05em 0.14em 0.07em;
+}
+
+.date {
+  margin-top: 3vh;
+  font-size: min(2.7vw, 5vh);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.controls {
+  position: fixed;
+  right: 2.5vw;
+  bottom: 3vh;
+  display: flex;
+  gap: 0.35em;
+  font-size: clamp(13px, 1vw, 18px);
+  transition: opacity 0.4s;
+}
+
+.controls > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.55em 0.9em;
+  font-weight: 600;
+  background: var(--panel);
+  border-radius: var(--radius);
+}
+
+svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+svg .fill { fill: currentColor; stroke: none; }
+
+.controls > button:hover { background: var(--ink); color: var(--bg); }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.idle .controls { opacity: 0; pointer-events: none; }
+.idle, .idle * { cursor: none; }
+
+.colour-menu {
+  inset: auto;
+  right: 2.5vw;
+  bottom: calc(3vh + 3.4em);
+  padding: 0.3em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0.8em 2em rgb(0 0 0 / 0.3);
+  background: var(--dialog-bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: clamp(13px, 1vw, 18px);
+}
+
+.colour-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  width: 100%;
+  padding: 0.6em 1.2em 0.6em 0.9em;
+  font-weight: 500;
+  text-align: left;
+  border-radius: calc(var(--radius) - 1px);
+}
+
+.colour-menu button:hover { background: var(--hover); }
+.colour-menu [aria-pressed="true"] { font-weight: 800; }
+.colour-menu [aria-pressed="true"]::after { content: "(current)"; margin-left: auto; padding-left: 1em; font-weight: 500; }
+
+.swatch {
+  width: 1.1em;
+  height: 1.1em;
+  outline: 2px solid var(--ink);
+  border-radius: 2px;
+}
+
+[data-colour-choice="default"] .swatch { background: var(--ink); }
+[data-colour-choice="blue"] .swatch { background: var(--clock-blue); }
+[data-colour-choice="purple"] .swatch { background: var(--clock-purple); }
+[data-colour-choice="high-contrast"] .swatch { background: linear-gradient(135deg, var(--contrast-bg) 50%, var(--contrast-ink) 50%); }
+
+dialog {
+  margin: auto;
+  width: min(36rem, 92vw);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--dialog-bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: clamp(15px, 1.05vw, 19px);
+  box-shadow: 0 1.5em 3em rgb(0 0 0 / 0.35);
+}
+
+dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+
+dialog[open] { animation: rise 0.18s ease-out; }
+dialog[open]::backdrop { animation: fade 0.18s ease-out; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(0.6em); } }
+@keyframes fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open], dialog[open]::backdrop { animation: none; }
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1em 1em 0.2em 1.5em;
+}
+
+.dialog-title { font-size: 1.3em; font-weight: 700; }
+
+.dialog-close {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.dialog-close:hover { background: var(--hover); color: var(--ink); }
+
+.dialog-text { padding: 0.6em 1.5em 0.4em; line-height: 1.5; }
+
+.group {
+  padding: 1.1em 1.5em;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1em;
+}
+
+.row-module { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+
+.form-field { display: grid; gap: 0.45em; }
+
+.form-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.optional { font-size: 0.85em; font-weight: 500; color: var(--muted); }
+
+input {
+  width: 100%;
+  min-width: 0;
+  height: 2.6em;
+  padding: 0 0.75em;
+  font: 500 1.05em var(--font-text);
+  color: var(--ink);
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+}
+
+input:focus-visible { border-color: var(--focus); outline-offset: 0; }
+
+input[name="exam-start"], input[name="exam-end"] { font-weight: 600; font-variant-numeric: tabular-nums; }
+input[name="password"] { font-family: var(--font-password); }
+
+.note { margin-top: 0.5em; font-size: 0.85em; color: var(--muted); }
+
+/* Empty, a message takes no room but stays in the page, so screen readers announce it when it appears. */
+.message {
+  margin: 0 1.5em;
+  color: var(--error);
+  font-weight: 600;
+}
+
+.message:not(:empty) {
+  margin-top: 1em;
+  padding-left: 0.7em;
+  border-left: 3px solid var(--error);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6em;
+  padding: 1.2em 1.5em 1.4em;
+}
+
+.button {
+  height: 2.6em;
+  padding: 0 1.3em;
+  font-weight: 600;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+}
+
+.button:hover { background: var(--hover); }
+
+.button.primary { background: var(--ink); border-color: var(--ink); color: var(--dialog-bg); }
+.button.danger { background: var(--danger-bg); border-color: var(--danger-bg); color: var(--danger-ink); }
+.button.primary:hover, .button.danger:hover { opacity: 0.88; }

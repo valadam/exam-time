@@ -37,6 +37,19 @@ Plain HTML, CSS and JavaScript in `public/`; no build step and no dependencies.
 - Deploy: copy the contents of `public/` to the web root. `public/data/modules.json` (the module list) is refreshed on
   the server once a year; after the first upload, do not overwrite it with an older copy.
 
+## The module list
+
+`public/data/modules.json` holds the on-campus University of Portsmouth modules as `[code, title]` pairs, from the
+university's module catalogue for the current academic year. The page cannot ask the catalogue itself (the catalogue
+does not allow other sites to call it), so the list is downloaded in advance by `scripts/update-modules.php`
+(PHP 7.4 or later):
+
+    php scripts/update-modules.php public/data/modules.json
+
+On the server it runs from cron, outside the web root, at 03:00 every 1 September (`0 3 1 9 *`), after the new
+academic year has started in the catalogue. It is silent when it works; on any failure it keeps the old list and prints
+one line, which cron emails. Tests: `npm run test:php`.
+
 ## Licence
 
 The code is under the MIT licence (`LICENSE`). Roboto and Roboto Mono are under the SIL Open Font License

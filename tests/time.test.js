@@ -7,6 +7,7 @@ import {
   durationText,
   endBeforeStartMessage,
   formatTime,
+  parseDuration,
   parseTime,
   readExamTimes,
   timeFormatMessage,
@@ -20,6 +21,40 @@ test('parseTime reads the forms a lecturer types', () => {
   assert.equal(parseTime('9.30'), 570);
   assert.equal(parseTime(' 14:05 '), 845);
   assert.equal(parseTime('23:59'), 1439);
+});
+
+test('parseTime reads a lone hour as on the hour', () => {
+  assert.equal(parseTime('9'), 540);
+  assert.equal(parseTime('12'), 720);
+  assert.equal(parseTime('0'), 0);
+  assert.equal(parseTime('23'), 1380);
+});
+
+test('parseTime refuses an hour that does not exist or a missing minute', () => {
+  for (const text of ['24', '25', '9:', '9.']) assert.equal(parseTime(text), null, text);
+});
+
+test('parseDuration: one digit is hours, two digits are minutes', () => {
+  assert.equal(parseDuration('1'), 60);
+  assert.equal(parseDuration('2'), 120);
+  assert.equal(parseDuration('15'), 15);
+  assert.equal(parseDuration('45'), 45);
+  assert.equal(parseDuration('90'), 90);
+});
+
+test('parseDuration: three or four digits are hours then minutes, as are 1:30 and 1.30', () => {
+  assert.equal(parseDuration('045'), 45);
+  assert.equal(parseDuration('015'), 15);
+  assert.equal(parseDuration('130'), 90);
+  assert.equal(parseDuration('0130'), 90);
+  assert.equal(parseDuration('120'), 80);
+  assert.equal(parseDuration('1:30'), 90);
+  assert.equal(parseDuration('1.30'), 90);
+  assert.equal(parseDuration(' 2:00 '), 120);
+});
+
+test('parseDuration refuses anything else, zero and a day or more', () => {
+  for (const text of ['', '   ', 'abc', '0', '00', '000', '2.5', '1:60', '1h', '24:00', '12345']) assert.equal(parseDuration(text), null, text);
 });
 
 test('parseTime reads midnight as 0, not as missing', () => {

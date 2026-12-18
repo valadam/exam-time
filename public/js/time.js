@@ -6,10 +6,21 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'num
 export const timeFormatMessage = 'Enter exam start and exam end as HH:MM, for example 09:30.';
 export const endBeforeStartMessage = 'Exam end must be after exam start.';
 
-// Minutes after midnight for "9:30", "09:30", "930", "0930" or "9.30"; null for anything else.
+// Minutes after midnight for "9", "9:30", "09:30", "930", "0930" or "9.30" (a lone hour is on the hour); null otherwise.
 export function parseTime(text) {
-  const match = /^([01]?\d|2[0-3])[:.]?([0-5]\d)$/.exec(text.trim());
-  return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+  const match = /^([01]?\d|2[0-3])(?:[:.]?([0-5]\d))?$/.exec(text.trim());
+  return match ? Number(match[1]) * 60 + Number(match[2] ?? 0) : null;
+}
+
+// Minutes for a typed duration: one digit is hours ("2"), two digits are minutes ("45"), three or four are hours then
+// minutes like a time ("045", "130"), and "1:30" or "1.30"; null for anything else, zero or a day or more.
+export function parseDuration(text) {
+  const value = text.trim();
+  const hours = /^([1-9])$/.exec(value);
+  const minutes = /^(\d{2})$/.exec(value);
+  const both = /^(\d{1,2})[:.]?([0-5]\d)$/.exec(value);
+  const total = hours ? Number(hours[1]) * 60 : minutes ? Number(minutes[1]) : both ? Number(both[1]) * 60 + Number(both[2]) : null;
+  return total !== null && total > 0 && total < 1440 ? total : null;
 }
 
 export function formatTime(minutes) {

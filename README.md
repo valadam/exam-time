@@ -8,15 +8,17 @@ Live: https://time.uop.cloud/
 
 ## Use
 
-1. Open the page on the room PC and select **Edit**.
-2. Enter exam start and exam end (24-hour clock, for example 09:30) and, if wanted, the module code and title.
-   Save.
-3. Select **Full screen**.
-4. When the exam starts, select **Edit**, type the password and save.
-5. After the exam, select **Clear**.
+1. Open the page on the room PC. Click a value to change it, or move between them with Tab; Enter saves, Esc undoes.
+2. Module code: type the code (the "M" is added for you) or pick one from the suggestions: the title comes from the
+   university's module catalogue. A code that is not in the catalogue is kept, with its title typed by hand.
+3. Exam start and exam end (24-hour clock: "9", "930" or "09:30"), or exam start and the duration ("2" is 2 hours,
+   "45" is 45 minutes, "1:30" or "130" is 1 hour 30 minutes): the others are worked out.
+4. Select **Full screen** (the icon at the bottom right).
+5. When the exam starts, type the password. It shows as dots until the eye button next to it is selected.
+6. After the exam, open the menu (the other icon) and select **Clear**.
 
-**Colour Mode** changes the colour of the clock (Default, Blue, Purple, High Contrast); **Theme** switches between
-light and dark. The buttons and the mouse pointer hide after a few seconds and come back when the mouse moves. While
+The menu also holds **Colour Mode** (the colour of the clock: Default, Blue, Purple, High Contrast) and **Theme**
+(light or dark). The buttons and the mouse pointer hide after a few seconds and come back when the mouse moves. While
 the page is open the screen is kept on, where the browser allows it.
 
 ## Where the entries are kept
@@ -32,7 +34,8 @@ Plain HTML, CSS and JavaScript in `public/`; no build step and no dependencies.
 - Tests (Node 22 or later): `npm test`
 - Run locally: `python3 -m http.server 8000 --directory public`, then open http://localhost:8000/ (the scripts are
   ES modules, which do not load from a `file://` address).
-- Deploy: copy the contents of `public/` to the web root.
+- Deploy: copy the contents of `public/` to the web root. `public/data/modules.json` (the module list) is refreshed on
+  the server once a year; after the first upload, do not overwrite it with an older copy.
 
 ## Licence
 

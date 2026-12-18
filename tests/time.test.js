@@ -5,12 +5,9 @@ import {
   dateText,
   durationBetween,
   durationText,
-  endBeforeStartMessage,
   formatTime,
   parseDuration,
   parseTime,
-  readExamTimes,
-  timeFormatMessage,
 } from '../public/js/time.js';
 
 test('parseTime reads the forms a lecturer types', () => {
@@ -90,24 +87,6 @@ test('durationBetween is empty until both times are valid', () => {
   assert.equal(durationBetween('09:30', ''), '');
   assert.equal(durationBetween('11:00', '09:30'), '');
   assert.equal(durationBetween('99:99', '11:00'), '');
-});
-
-test('readExamTimes normalises both times', () => {
-  assert.deepEqual(readExamTimes('9.30', '1100'), { start: '09:30', end: '11:00' });
-  assert.deepEqual(readExamTimes('00:00', '01:30'), { start: '00:00', end: '01:30' });
-});
-
-test('readExamTimes asks for HH:MM when a time is missing or unreadable', () => {
-  assert.equal(timeFormatMessage, 'Enter exam start and exam end as HH:MM, for example 09:30.');
-  assert.deepEqual(readExamTimes('', '11:00'), { error: timeFormatMessage });
-  assert.deepEqual(readExamTimes('09:30', ''), { error: timeFormatMessage });
-  assert.deepEqual(readExamTimes('9 30', '11:00'), { error: timeFormatMessage });
-});
-
-test('readExamTimes refuses an end not after the start', () => {
-  assert.equal(endBeforeStartMessage, 'Exam end must be after exam start.');
-  assert.deepEqual(readExamTimes('11:00', '09:30'), { error: endBeforeStartMessage });
-  assert.deepEqual(readExamTimes('09:30', '09:30'), { error: endBeforeStartMessage });
 });
 
 test('clockText is 24-hour HH:MM:SS', () => {

@@ -89,6 +89,7 @@ body {
 }
 
 .layout {
+  position: relative;
   height: 100dvh;
   display: grid;
   grid-template-columns: var(--panel-width) 1fr;
@@ -147,7 +148,7 @@ dt {
 .password dd {
   margin-right: calc(var(--cut) - var(--gutter));
   font-family: var(--font-password);
-  font-size: min(7.2vw, 13vh, calc((var(--panel-width) - var(--gutter) - var(--cut)) / (var(--chars, 4) * 0.62)));
+  font-size: min(7.2vw, 13vh, calc((var(--panel-width) - var(--gutter) - var(--cut)) / (var(--chars, 4) * 0.62 + 0.4)));
   white-space: nowrap;
 }
 
@@ -168,30 +169,6 @@ dd[data-empty]::before {
   text-align: center;
   padding: 0 var(--gutter);
 }
-
-/* Module code on the first row, the title on at most two rows; out of the flow, so the clock never moves. */
-.module {
-  position: absolute;
-  top: 5vh;
-  inset-inline: var(--gutter);
-  display: grid;
-  justify-items: center;
-  font-size: min(2.6vw, 4.6vh);
-  line-height: 1.2;
-}
-
-.module-code { font-weight: 700; color: var(--muted); }
-
-.module-title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  font-weight: 500;
-}
-
-.module [data-empty] { display: none; }
-.module[hidden] { display: none; }
 
 .clock {
   justify-self: center;
@@ -271,53 +248,10 @@ svg {
 
 svg .fill { fill: currentColor; stroke: none; }
 
-.controls > button:hover { background: var(--ink); color: var(--bg); }
-
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .idle .controls { opacity: 0; pointer-events: none; }
 .idle, .idle * { cursor: none; }
-
-.colour-menu {
-  inset: auto;
-  right: 2.5vw;
-  bottom: calc(3vh + 3.4em);
-  padding: 0.3em;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: 0 0.8em 2em var(--shadow);
-  background: var(--dialog-bg);
-  color: var(--ink);
-  font-family: var(--font-text);
-  font-size: clamp(13px, 1vw, 18px);
-}
-
-.colour-menu button {
-  display: flex;
-  align-items: center;
-  gap: 0.7em;
-  width: 100%;
-  padding: 0.6em 1.2em 0.6em 0.9em;
-  font-weight: 500;
-  text-align: left;
-  border-radius: calc(var(--radius) - 1px);
-}
-
-.colour-menu button:hover { background: var(--hover); }
-.colour-menu [aria-pressed="true"] { font-weight: 800; }
-.colour-menu [aria-pressed="true"]::after { content: "(current)"; margin-left: auto; padding-left: 1em; font-weight: 500; }
-
-.swatch {
-  width: 1.1em;
-  height: 1.1em;
-  outline: 2px solid var(--ink);
-  border-radius: 2px;
-}
-
-[data-colour-choice="default"] .swatch { background: var(--ink); }
-[data-colour-choice="blue"] .swatch { background: var(--clock-blue); }
-[data-colour-choice="purple"] .swatch { background: var(--clock-purple); }
-[data-colour-choice="high-contrast"] .swatch { background: linear-gradient(135deg, var(--contrast-bg) 50%, var(--contrast-ink) 50%); }
 
 dialog {
   margin: auto;
@@ -366,51 +300,6 @@ dialog[open]::backdrop { animation: fade 0.18s ease-out; }
 
 .dialog-text { padding: 0.6em 1.5em 0.4em; line-height: 1.5; }
 
-.group {
-  padding: 1.1em 1.5em;
-  border-bottom: 1px solid var(--line);
-}
-
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1em;
-}
-
-.row-module { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-
-.form-field { display: grid; gap: 0.45em; }
-
-.form-label {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6em;
-  font-size: 0.9em;
-  font-weight: 600;
-}
-
-.optional { font-size: 0.85em; font-weight: 500; color: var(--muted); }
-
-input {
-  width: 100%;
-  min-width: 0;
-  height: 2.6em;
-  padding: 0 0.75em;
-  font: 500 1.05em var(--font-text);
-  color: var(--ink);
-  background: var(--field-bg);
-  border: 1px solid var(--field-border);
-  border-radius: var(--radius);
-}
-
-input:focus-visible { border-color: var(--focus); outline-offset: 0; }
-
-input[name="exam-start"], input[name="exam-end"] { font-weight: 600; font-variant-numeric: tabular-nums; }
-input[name="password"] { font-family: var(--font-password); }
-input[name="module-code"] { text-transform: uppercase; }
-
-.note { margin-top: 0.5em; font-size: 0.85em; color: var(--muted); }
-
 /* Empty, a message takes no room but stays in the page, so screen readers announce it when it appears. */
 .message {
   margin: 0 1.5em;
@@ -444,3 +333,197 @@ input[name="module-code"] { text-transform: uppercase; }
 .button.primary { background: var(--ink); border-color: var(--ink); color: var(--dialog-bg); }
 .button.danger { background: var(--danger-bg); border-color: var(--danger-bg); color: var(--danger-ink); }
 .button.primary:hover, .button.danger:hover { opacity: 0.88; }
+
+/* Module code on the first row, the title on the second; out of the flow, so the clock never moves. */
+/* Above the clock area, which comes later in the page and would otherwise catch the clicks. */
+.module {
+  position: absolute;
+  z-index: 1;
+  top: 5vh;
+  left: calc(var(--panel-width) + var(--gutter));
+  right: var(--gutter);
+  display: grid;
+  justify-items: center;
+  font-size: min(2.6vw, 4.6vh);
+  line-height: 1.2;
+}
+
+.module .value { text-align: center; }
+.module-code { font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.module-code::placeholder { text-transform: none; }
+.module-title { font-weight: 500; }
+.idle .module .value[data-empty] { visibility: hidden; }
+
+.value {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0 0.12em;
+  margin-left: -0.12em;
+  field-sizing: content;
+  min-width: 2ch;
+  max-width: 100%;
+}
+
+.value::placeholder { color: var(--muted); opacity: 1; }
+.value:focus::placeholder { color: transparent; }
+.value:hover { border-color: var(--field-border); }
+.value:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.value[aria-invalid="true"] { border-color: var(--error); }
+
+/* A value not entered yet shows as a ruled gap to fill. */
+.value[data-empty]:not(:focus) {
+  min-width: 3.2em;
+  border-radius: 0;
+  border-bottom: 0.06em dashed var(--muted);
+}
+
+.module .value[data-empty]:not(:focus) { border-bottom: 0; }
+
+.field-error {
+  font-size: min(1.4vw, 2.5vh);
+  font-weight: 600;
+  color: var(--error);
+}
+
+.field-error:not(:empty) { margin-top: 0.4vh; }
+
+.password dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+:root[data-password="hidden"] .password-value { -webkit-text-security: disc; }
+.eye-closed,
+:root[data-password="shown"] .eye-open { display: none; }
+:root[data-password="shown"] .eye-closed { display: block; }
+.idle .eye { visibility: hidden; }
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.icon-button:hover { background: var(--hover); color: var(--ink); }
+
+.password .icon-button { width: 1.8em; height: 1.8em; font-size: min(1.7vw, 3vh); }
+
+.control {
+  width: 2.8em;
+  height: 2.8em;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.control svg { width: 1.3em; height: 1.3em; }
+
+.menu {
+  inset: auto;
+  right: 2.5vw;
+  bottom: calc(3vh + 3.6em);
+  width: 16em;
+  padding: 0.9em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0.8em 2em var(--shadow);
+  background: var(--dialog-bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: clamp(13px, 1vw, 18px);
+}
+
+.menu-section + .menu-section { margin-top: 0.9em; }
+
+.menu-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.menu-current { color: var(--ink); }
+
+.menu-row { display: flex; gap: 0.4em; margin-top: 0.45em; }
+
+.swatch-button {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: var(--radius);
+}
+
+.swatch-button:hover { background: var(--hover); }
+
+.menu [aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+.menu-clear {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: 100%;
+  margin-top: 0.9em;
+  padding: 0.7em 0.4em 0.1em;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--error);
+}
+
+.menu-clear:hover { color: var(--ink); }
+
+.menu .message { margin: 0 0 0.8em; }
+
+.swatch {
+  width: 1.4em;
+  height: 1.4em;
+  outline: 2px solid var(--ink);
+  border-radius: 2px;
+}
+
+[data-colour-choice="default"] .swatch { background: var(--ink); }
+[data-colour-choice="blue"] .swatch { background: var(--clock-blue); }
+[data-colour-choice="purple"] .swatch { background: var(--clock-purple); }
+[data-colour-choice="high-contrast"] .swatch { background: linear-gradient(135deg, var(--contrast-bg) 50%, var(--contrast-ink) 50%); }
+
+/* Module suggestions, under the module code and title. */
+.suggestions {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(42rem, 100%);
+  margin: 0.4em 0 0;
+  padding: 0.3em;
+  list-style: none;
+  text-align: left;
+  font-size: clamp(14px, 1.05vw, 19px);
+  background: var(--dialog-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0.8em 2em var(--shadow);
+}
+
+.suggestions [role="option"] {
+  display: flex;
+  gap: 0.9em;
+  padding: 0.45em 0.7em;
+  border-radius: calc(var(--radius) - 1px);
+  cursor: pointer;
+}
+
+.suggestions [role="option"]:hover,
+.suggestions [aria-selected="true"] { background: var(--hover); }
+.suggestions [aria-selected="true"] { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+.suggestion-code { flex: none; min-width: 5.5em; font-weight: 700; }
+.suggestion-title { color: var(--muted); }

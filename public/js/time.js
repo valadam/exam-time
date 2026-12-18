@@ -1,10 +1,7 @@
-// Time rules: what a lecturer may type for exam start and end, the duration, and the clock and date text.
+// Time rules: what a lecturer may type for a time or a duration, the duration in words, and the clock and date text.
 
 const clockFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
 const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-
-export const timeFormatMessage = 'Enter exam start and exam end as HH:MM, for example 09:30.';
-export const endBeforeStartMessage = 'Exam end must be after exam start.';
 
 // Minutes after midnight for "9", "9:30", "09:30", "930", "0930" or "9.30" (a lone hour is on the hour); null otherwise.
 export function parseTime(text) {
@@ -41,14 +38,6 @@ export function durationBetween(start, end) {
   const from = parseTime(start);
   const to = parseTime(end);
   return from === null || to === null || to <= from ? '' : durationText(to - from);
-}
-
-export function readExamTimes(startText, endText) {
-  const start = parseTime(startText);
-  const end = parseTime(endText);
-  if (start === null || end === null) return { error: timeFormatMessage };
-  if (end <= start) return { error: endBeforeStartMessage };
-  return { start: formatTime(start), end: formatTime(end) };
 }
 
 export function clockText(date) {

@@ -1,6 +1,4 @@
-import { readExamTimes } from './time.js';
-
-// The entries: their shape, reading them from the Edit form, and keeping them in localStorage until Clear.
+// The entries: their shape, and keeping them in localStorage until Clear.
 
 export const storageKey = 'exam-time';
 const colourModes = ['default', 'blue', 'purple', 'high-contrast'];
@@ -15,25 +13,12 @@ export const blank = Object.freeze({
   password: '',
   'colour-mode': 'default',
   theme: 'dark',
+  'password-shown': false,
 });
 
-export function fromEditForm(values) {
-  const times = readExamTimes(values['exam-start'], values['exam-end']);
-  if (times.error) return times;
-  return {
-    entries: {
-      'module-code': values['module-code'].trim().toUpperCase(),
-      // Only first letters change, so acronyms typed in capitals (AI, IoT) stay as they are.
-      'module-title': values['module-title'].trim().replace(/(^|\s)(\S)/g, (match, space, letter) => space + letter.toUpperCase()),
-      'exam-start': times.start,
-      'exam-end': times.end,
-      password: values.password.trim(),
-    },
-  };
-}
-
 // Storage can be missing, blocked or full, and what was saved can be anything: every access is guarded, and only
-// the known fields come back (texts only if they are strings, colour and theme only from their lists).
+// the known fields come back (texts only if they are strings, colour and theme only from their lists, the password
+// choice only as true or false).
 export function load(storage) {
   let saved;
   try {
@@ -48,6 +33,7 @@ export function load(storage) {
   }
   if (colourModes.includes(saved['colour-mode'])) entries['colour-mode'] = saved['colour-mode'];
   if (themes.includes(saved.theme)) entries.theme = saved.theme;
+  if (typeof saved['password-shown'] === 'boolean') entries['password-shown'] = saved['password-shown'];
   return entries;
 }
 
